@@ -265,14 +265,15 @@
 
       <div class="grid lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col items-center gap-3">
-          <canvas id="mini-game-canvas" width="640" height="400" class="w-full max-w-[640px] rounded-xl bg-slate-950 border border-slate-800 cursor-pointer touch-none"></canvas>
+          <canvas id="mini-game-canvas" width="640" height="400" class="w-full max-w-[640px] rounded-xl bg-slate-950 border border-slate-800 cursor-pointer touch-none" style="aspect-ratio: 8 / 5;"></canvas>
           <div class="flex flex-wrap items-center justify-between w-full max-w-[640px] gap-2">
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
               <button id="g-start" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">开始 / 重开</button>
               <button id="g-pause" class="px-4 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold transition">暂停</button>
               <button id="g-mute" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold transition">🔊 音效开</button>
+              <button id="g-gyro" title="手机倾斜控制挡板" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold transition">📱 陀螺仪</button>
             </div>
-            <span class="text-[11px] text-slate-500 dark:text-slate-400">操作：鼠标/触控拖动 或 ← → / A D 键</span>
+            <span id="g-hint" class="text-[11px] text-slate-500 dark:text-slate-400">操作：鼠标移动 / ← → / A D 键</span>
           </div>
         </div>
 
@@ -1352,8 +1353,19 @@ def write_json(path, data):
       const canvas = document.getElementById('mini-game-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
+      // 逻辑分辨率固定为 640x400，实际像素随设备像素比放大，保证高分屏清晰
+      const W = 640, H = 400;
       const BEST_KEY = 'cen1344_breakout_best_v1';
+
+      let lastDpr = 0, lastOverlay = '';
+      function setupCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        lastDpr = dpr;
+      }
+      setupCanvas();
 
       let gBest = 0;
       try { gBest = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
@@ -1364,6 +1376,74 @@ def write_json(path, data):
       const ball = { x: W / 2, y: H - 46, r: 7, vx: 4.2, vy: -4.2 };
       let bricks = [];
       const keysG = {};
+
+      // ---- 输入状态：鼠标 / 触摸 / 陀螺仪 ----
+      const gyroBtn = document.getElementById('g-gyro');
+      const hintEl = document.getElementById('g-hint');
+      const isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      let gyroOn = false, gyroBase = null, gyroTargetX = paddle.x, gyroHasData = false;
+      let lastTouchAt = 0;
+      let dragId = null, dragIsTouch = false, dragStartX = 0, dragStartPaddleX = 0;
+      const clampPaddle = x => Math.max(0, Math.min(W - paddle.w, x));
+      const scaleX = () => W / Math.max(1, canvas.getBoundingClientRect().width);
+
+      function updateHint() {
+        if (hintEl) hintEl.textContent = isCoarse
+          ? '手机：手指拖动挡板 · 或开启陀螺仪倾斜控制'
+          : '电脑：鼠标移动 / ← → / A D 键控制挡板';
+      }
+      function setGyroUI() {
+        if (!gyroBtn) return;
+        gyroBtn.textContent = gyroOn ? '📱 陀螺仪：开' : '📱 陀螺仪';
+        gyroBtn.style.background = gyroOn ? '#0284c7' : '';
+        gyroBtn.style.color = gyroOn ? '#fff' : '';
+        gyroBtn.style.borderColor = gyroOn ? '#0284c7' : '';
+      }
+      function handleOrientation(e) {
+        if (!gyroOn) return;
+        let tilt = e.gamma;
+        if (tilt == null) return;
+        // 横屏屏幕旋转 90 度时改用 beta 作为左右倾斜
+        const angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+        if (Math.abs(angle) === 90) tilt = (angle === 90 ? 1 : -1) * (e.beta || 0);
+        if (gyroBase === null) gyroBase = tilt;   // 首次读数作为中立基准
+        let d = tilt - gyroBase;
+        const dead = 2.5;
+        d = Math.abs(d) < dead ? 0 : d - Math.sign(d) * dead;
+        const norm = Math.max(-1, Math.min(1, d / 26));
+        gyroTargetX = (W - paddle.w) / 2 + norm * (W - paddle.w) / 2;
+        gyroHasData = true;
+      }
+      async function toggleGyro() {
+        if (gyroOn) {
+          gyroOn = false; gyroBase = null;
+          window.removeEventListener('deviceorientation', handleOrientation);
+          setGyroUI();
+          showToast('陀螺仪已关闭');
+          return;
+        }
+        const DOE = window.DeviceOrientationEvent;
+        if (!DOE) { showToast('当前浏览器不支持陀螺仪'); return; }
+        // requestPermission 仅 iOS 13+ 必需；桌面 Chrome/Edge 也暴露该 API 但调用会失败
+        const needsPermission = typeof DOE.requestPermission === 'function' &&
+          (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+        try {
+          if (needsPermission) {
+            const res = await DOE.requestPermission();
+            if (res !== 'granted') { showToast('未获得陀螺仪权限'); return; }
+          }
+        } catch (err) { showToast('无法申请陀螺仪权限'); return; }
+        gyroOn = true; gyroBase = null; gyroHasData = false;
+        window.addEventListener('deviceorientation', handleOrientation);
+        setGyroUI();
+        showToast('陀螺仪已开启，请保持当前姿势作为中立位');
+        setTimeout(() => {
+          if (gyroOn && !gyroHasData) showToast('未收到陀螺仪数据：需手机浏览器 + HTTPS');
+        }, 2600);
+      }
+      if (gyroBtn) gyroBtn.addEventListener('click', toggleGyro);
+      updateHint();
 
       function beep(freq = 520, dur = 0.06) {
         if (gMuted) return;
@@ -1422,6 +1502,7 @@ def write_json(path, data):
       }
 
       function draw(overlayText = '') {
+        lastOverlay = overlayText;
         ctx.fillStyle = '#020617';
         ctx.fillRect(0, 0, W, H);
         // 砖块
@@ -1452,13 +1533,17 @@ def write_json(path, data):
           ctx.fillText(overlayText, W / 2, H / 2 - 6);
           ctx.fillStyle = '#94a3b8';
           ctx.font = '14px sans-serif';
-          ctx.fillText('点击「开始 / 重开」继续游玩', W / 2, H / 2 + 24);
+          ctx.fillText('点击画布或「开始 / 重开」继续游玩', W / 2, H / 2 + 24);
         }
       }
 
       function loop() {
         if (!gRunning) return;
         if (!gPaused) {
+          // 陀螺仪倾斜控制；触摸后 1.2 秒内以触摸为准，避免两种输入互相打架
+          if (gyroOn && gyroHasData && performance.now() - lastTouchAt > 1200) {
+            paddle.x += (gyroTargetX - paddle.x) * 0.18;
+          }
           if (keysG['arrowleft'] || keysG['a']) paddle.x -= 7;
           if (keysG['arrowright'] || keysG['d']) paddle.x += 7;
           paddle.x = Math.max(0, Math.min(W - paddle.w, paddle.x));
@@ -1520,15 +1605,58 @@ def write_json(path, data):
         gRaf = requestAnimationFrame(loop);
       }
 
-      const movePaddle = clientX => {
+      const movePaddleAbsolute = clientX => {
         const rect = canvas.getBoundingClientRect();
         const x = (clientX - rect.left) * (W / rect.width);
-        paddle.x = Math.max(0, Math.min(W - paddle.w, x - paddle.w / 2));
+        paddle.x = clampPaddle(x - paddle.w / 2);
       };
-      canvas.addEventListener('pointermove', e => { if (gRunning && !gPaused) movePaddle(e.clientX); });
-      canvas.addEventListener('pointerdown', e => { if (gRunning && !gPaused) movePaddle(e.clientX); });
-      window.addEventListener('keydown', e => { keysG[e.key.toLowerCase()] = true; });
+
+      canvas.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch') e.preventDefault();
+        lastTouchAt = performance.now();
+        if (!gRunning) startMiniGame();          // 点击画布即可开始
+        if (gPaused || dragId !== null) return;
+        dragId = e.pointerId;
+        dragIsTouch = e.pointerType === 'touch';
+        dragStartX = e.clientX;
+        dragStartPaddleX = paddle.x;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        if (!dragIsTouch) movePaddleAbsolute(e.clientX);
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!gRunning || gPaused) return;
+        if (dragId !== null) {
+          if (e.pointerId !== dragId) return;    // 忽略第二根手指
+          if (dragIsTouch) e.preventDefault();
+          lastTouchAt = performance.now();
+          if (dragIsTouch) {
+            // 触摸用相对位移：手指无需压在挡板上，也不会遮挡小球
+            paddle.x = clampPaddle(dragStartPaddleX + (e.clientX - dragStartX) * scaleX() * 1.25);
+          } else {
+            movePaddleAbsolute(e.clientX);
+          }
+        } else if (e.pointerType === 'mouse') {
+          movePaddleAbsolute(e.clientX);         // 桌面鼠标悬停即可控制
+        }
+      }, { passive: false });
+      const endDrag = e => { if (dragId === e.pointerId) dragId = null; };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('lostpointercapture', endDrag);
+
+      const gamesView = document.getElementById('view-games');
+      window.addEventListener('keydown', e => {
+        if (gamesView && gamesView.classList.contains('hidden')) return;
+        const k = e.key.toLowerCase();
+        keysG[k] = true;
+        if (k === 'arrowleft' || k === 'arrowright' || k === ' ') e.preventDefault();
+      });
       window.addEventListener('keyup', e => { keysG[e.key.toLowerCase()] = false; });
+      window.addEventListener('resize', () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (dpr !== lastDpr) { setupCanvas(); draw(gRunning ? '' : (lastOverlay || '星轨打砖块')); }
+        updateHint();
+      });
 
       document.getElementById('g-start').addEventListener('click', startMiniGame);
       document.getElementById('g-pause').addEventListener('click', e => {

@@ -171,6 +171,7 @@
 
       <!-- 触控操作按钮 (仅游戏中显示，桌面端也可点) -->
       <div id="touch-controls" class="hidden pointer-auto ml-auto flex items-center gap-2">
+        <button id="btn-gyro" title="陀螺仪：关（点击开启）" class="w-10 h-10 rounded-xl glass-panel text-base active:scale-95 transition">📱</button>
         <button id="btn-autofire" class="px-3 py-2.5 rounded-xl glass-panel text-xs font-bold text-sky-200 active:scale-95 transition">
           自动射击: <span id="autofire-state" class="text-emerald-300">开</span>
         </button>
@@ -208,10 +209,15 @@
         立即出击
       </button>
 
+      <button id="btn-gyro-title" class="px-5 py-2 rounded-xl glass-panel text-xs font-bold text-sky-200 active:scale-95 transition mb-3">
+        📱 开启陀螺仪（手机倾斜操控）
+      </button>
+
       <div class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-slate-300/85">
-        <span>移动：WASD / 方向键 / 触控拖动</span>
+        <span id="ctrl-hint-move">移动：WASD / 方向键 / 鼠标</span>
         <span>射击：自动 / 空格 / 鼠标</span>
         <span>超频脉冲：Shift / E / 右键</span>
+        <span>手机：拖动屏幕 / 倾斜机身</span>
       </div>
       <div id="highscore-label" class="mt-3 text-xs text-amber-300/90 font-semibold"></div>
     </div>
@@ -766,6 +772,18 @@
 
       // ================== 游戏状态 ==================
       const PLAY_BOUNDS = { x: 11.2, yMin: -4.2, yMax: 4.8 };
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      // 依据屏幕宽高比调整视野与战机活动范围，避免竖屏时目标飞出可视区
+      function applyViewportBounds() {
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        camera.fov = aspect < 0.85 ? 72 : 60;
+        camera.aspect = aspect;
+        camera.updateProjectionMatrix();
+        const visibleW = 2 * Math.tan(camera.fov * Math.PI / 360) * 25.5 * aspect;
+        PLAY_BOUNDS.x = clamp(visibleW * 0.42, 5.5, 11.2);
+        playerTarget.x = clamp(playerTarget.x, -PLAY_BOUNDS.x, PLAY_BOUNDS.x);
+        playerPos.x = clamp(playerPos.x, -PLAY_BOUNDS.x, PLAY_BOUNDS.x);
+      }
       const STORAGE_KEY = 'skybreaker_3d_highscore_v1';
 
       let highScore = 0;
@@ -1204,34 +1222,136 @@
       });
       window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 
-      // 鼠标 & 触控拖动控制战机
+      // ================== 输入：键盘 / 鼠标 / 触摸 / 陀螺仪 ==================
       let pointerActive = false;
+      let dragId = null, dragIsTouch = false, dragLastX = 0, dragLastY = 0;
+      let lastTouchAt = 0;
+      const gyro = { on: false, baseGamma: null, baseBeta: null, x: 0, y: 0, hasData: false };
+      const btnGyroTitle = document.getElementById('btn-gyro-title');
+      const btnGyro = document.getElementById('btn-gyro');
+
       function setTargetFromPointer(clientX, clientY) {
         const nx = (clientX / window.innerWidth) * 2 - 1;
         const ny = -(clientY / window.innerHeight) * 2 + 1;
-        playerTarget.x = Math.max(-PLAY_BOUNDS.x, Math.min(PLAY_BOUNDS.x, nx * PLAY_BOUNDS.x * 1.1));
-        playerTarget.y = Math.max(PLAY_BOUNDS.yMin, Math.min(PLAY_BOUNDS.yMax, ny * 4.8 + 0.3));
+        playerTarget.x = clamp(nx * PLAY_BOUNDS.x * 1.1, -PLAY_BOUNDS.x, PLAY_BOUNDS.x);
+        playerTarget.y = clamp(ny * 4.8 + 0.3, PLAY_BOUNDS.yMin, PLAY_BOUNDS.yMax);
         crosshair.style.left = `${clientX}px`;
         crosshair.style.top = `${clientY}px`;
+      }
+      // 触摸使用相对位移：手指可在屏幕任意位置拖动，不遮挡战机与准星
+      function nudgeTarget(dxPx, dyPx) {
+        const sx = (PLAY_BOUNDS.x * 2) / Math.max(320, window.innerWidth);
+        const sy = (PLAY_BOUNDS.yMax - PLAY_BOUNDS.yMin) / Math.max(320, window.innerHeight);
+        playerTarget.x = clamp(playerTarget.x + dxPx * sx * 1.35, -PLAY_BOUNDS.x, PLAY_BOUNDS.x);
+        playerTarget.y = clamp(playerTarget.y - dyPx * sy * 1.35, PLAY_BOUNDS.yMin, PLAY_BOUNDS.yMax);
       }
 
       renderer.domElement.addEventListener('pointerdown', e => {
         sound.init();
         if (state !== 'playing') return;
         if (e.button === 2) { triggerEmpSpecial(); return; }
+        if (dragId !== null) return;                  // 只跟踪第一根手指
+        dragId = e.pointerId;
+        dragIsTouch = e.pointerType === 'touch';
+        dragLastX = e.clientX; dragLastY = e.clientY;
+        lastTouchAt = performance.now();
         pointerActive = true;
-        setTargetFromPointer(e.clientX, e.clientY);
-        crosshair.style.opacity = '0.85';
+        try { renderer.domElement.setPointerCapture(e.pointerId); } catch (err) {}
+        if (!dragIsTouch) setTargetFromPointer(e.clientX, e.clientY);
+        crosshair.style.opacity = dragIsTouch ? '0' : '0.85';
       });
       window.addEventListener('pointermove', e => {
-        if (state !== 'playing' || !pointerActive) return;
-        setTargetFromPointer(e.clientX, e.clientY);
-      });
-      window.addEventListener('pointerup', () => {
+        if (state !== 'playing') return;
+        if (e.pointerType === 'mouse' && dragId === null) {
+          setTargetFromPointer(e.clientX, e.clientY);    // 桌面鼠标无需按住即可操控
+          crosshair.style.opacity = '0.6';
+          return;
+        }
+        if (e.pointerId !== dragId) return;
+        if (dragIsTouch) e.preventDefault();
+        lastTouchAt = performance.now();
+        if (dragIsTouch) nudgeTarget(e.clientX - dragLastX, e.clientY - dragLastY);
+        else setTargetFromPointer(e.clientX, e.clientY);
+        dragLastX = e.clientX; dragLastY = e.clientY;
+      }, { passive: false });
+      const endPointer = e => {
+        if (e.pointerId !== dragId) return;
+        dragId = null;
         pointerActive = false;
         crosshair.style.opacity = '0';
-      });
+      };
+      window.addEventListener('pointerup', endPointer);
+      window.addEventListener('pointercancel', endPointer);
       renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
+
+      // ---- 陀螺仪（DeviceOrientation，iOS 13+ 需用户手势申请权限）----
+      function handleOrientation(e) {
+        if (!gyro.on) return;
+        let gamma = e.gamma, beta = e.beta;
+        if (gamma == null || beta == null) return;
+        const angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+        if (Math.abs(angle) === 90) {
+          const g = gamma, b = beta;
+          gamma = (angle === 90 ? 1 : -1) * b;
+          beta = (angle === 90 ? -1 : 1) * g;
+        }
+        if (gyro.baseGamma === null) { gyro.baseGamma = gamma; gyro.baseBeta = beta; }
+        const dx = gamma - gyro.baseGamma, dy = beta - gyro.baseBeta;
+        const dead = 2.5;
+        const ax = Math.sign(dx) * Math.max(0, Math.abs(dx) - dead);
+        const ay = Math.sign(dy) * Math.max(0, Math.abs(dy) - dead);
+        gyro.x = clamp(ax / 24, -1, 1) * PLAY_BOUNDS.x;
+        gyro.y = clamp(0.3 + (ay / 20) * ((PLAY_BOUNDS.yMax - PLAY_BOUNDS.yMin) / 2),
+                       PLAY_BOUNDS.yMin, PLAY_BOUNDS.yMax);
+        gyro.hasData = true;
+      }
+      function updateGyroUI() {
+        [btnGyroTitle, btnGyro].forEach(b => {
+          if (!b) return;
+          if (b === btnGyroTitle) b.textContent = gyro.on ? '📱 陀螺仪：已开启' : '📱 开启陀螺仪（手机倾斜操控）';
+          else b.title = gyro.on ? '陀螺仪：开（点击关闭）' : '陀螺仪：关（点击开启）';
+          b.style.background = gyro.on ? 'rgba(14, 165, 233, 0.35)' : '';
+          b.style.borderColor = gyro.on ? 'rgba(56, 189, 248, 0.9)' : '';
+        });
+      }
+      async function toggleGyro() {
+        if (gyro.on) {
+          gyro.on = false; gyro.baseGamma = null; gyro.baseBeta = null;
+          window.removeEventListener('deviceorientation', handleOrientation);
+          updateGyroUI();
+          showBanner('INPUT', '陀螺仪已关闭', 1.6);
+          return;
+        }
+        const DOE = window.DeviceOrientationEvent;
+        if (!DOE) { showBanner('INPUT', '设备不支持陀螺仪', 1.8); return; }
+        // requestPermission 仅 iOS 13+ 必需；桌面 Chrome/Edge 也暴露该 API 但调用会失败
+        const needsPermission = typeof DOE.requestPermission === 'function' &&
+          (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+        try {
+          if (needsPermission) {
+            const res = await DOE.requestPermission();
+            if (res !== 'granted') { showBanner('INPUT', '未获得陀螺仪权限', 1.8); return; }
+          }
+        } catch (err) { showBanner('INPUT', '权限申请失败', 1.8); return; }
+        gyro.on = true; gyro.baseGamma = null; gyro.baseBeta = null; gyro.hasData = false;
+        window.addEventListener('deviceorientation', handleOrientation);
+        updateGyroUI();
+        showBanner('INPUT', '陀螺仪已开启 · 保持当前姿势为中立位', 2.4);
+        setTimeout(() => {
+          if (gyro.on && !gyro.hasData) showBanner('INPUT', '未收到陀螺仪数据 · 需 HTTPS', 2.4);
+        }, 2600);
+      }
+      if (btnGyroTitle) btnGyroTitle.addEventListener('click', toggleGyro);
+      if (btnGyro) btnGyro.addEventListener('click', toggleGyro);
+      if (!window.matchMedia('(pointer: coarse)').matches) {
+        if (btnGyroTitle) btnGyroTitle.classList.add('hidden');   // 桌面端隐藏，保留鼠标/键盘
+        const moveHint = document.getElementById('ctrl-hint-move');
+        if (moveHint) moveHint.textContent = '移动：WASD / 方向键 / 鼠标悬停';
+      } else {
+        const moveHint = document.getElementById('ctrl-hint-move');
+        if (moveHint) moveHint.textContent = '移动：拖动屏幕 / 倾斜机身';
+      }
 
       // 按钮绑定
       document.querySelectorAll('.chapter-btn').forEach(btn => {
@@ -1333,6 +1453,13 @@
         if (keys['s'] || keys['arrowdown']) playerTarget.y -= moveSpeed * 0.82 * dt;
         playerTarget.x = Math.max(-PLAY_BOUNDS.x, Math.min(PLAY_BOUNDS.x, playerTarget.x));
         playerTarget.y = Math.max(PLAY_BOUNDS.yMin, Math.min(PLAY_BOUNDS.yMax, playerTarget.y));
+
+        // 陀螺仪倾斜控制：触摸后 1 秒内以触摸为准，两者平滑共存
+        if (gyro.on && gyro.hasData && performance.now() - lastTouchAt > 1000) {
+          const k = Math.min(1, dt * 6);
+          playerTarget.x += (gyro.x - playerTarget.x) * k;
+          playerTarget.y += (gyro.y - playerTarget.y) * k;
+        }
 
         const prevX = playerPos.x;
         const prevY = playerPos.y;
@@ -1620,12 +1747,18 @@
       }
 
       window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
+        applyViewportBounds();
         renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+          applyViewportBounds();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }, 200);
       });
 
       window.addEventListener('load', () => {
+        applyViewportBounds();
         applyChapterEnvironment(0);
         animate();
       });
