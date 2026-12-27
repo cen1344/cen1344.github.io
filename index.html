@@ -316,19 +316,21 @@
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6">
         <h2 class="font-bold text-lg mb-3">站点文件架构说明</h2>
         <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>cen1344.github.io/
-├── index.html                  # 主站点入口（首页 / 研究 / 博客 / 下载 / 游戏 / 关于）
-├── games/                      # 独立小游戏目录（方便随时新增或单独修改）
+├── index.html                  # 主站点入口（六大视图 + 数据 + 打砖块游戏，单文件 SPA）
+├── .nojekyll                   # 跳过 Jekyll 构建，按原样发布静态文件
+├── .gitignore                  # 忽略系统与编辑器产生的垃圾文件
+├── games/                      # 独立小游戏（单文件 HTML，可单独打开）
 │   └── skybreaker-3d.html      # 3D 剧情空战射击《苍穹断刃：星门防线》
-├── downloads/                  # 真实可下载的小文件目录
+├── downloads/                  # 真实可下载的小文件（源文件）
 │   ├── python-data-utils.py    # 数据处理小脚本
 │   ├── markdown-cheatsheet.md  # Markdown 写作速查
 │   ├── research-log-tpl.md     # 研究实验记录模板
 │   ├── git-cheatsheet.txt      # Git 常用命令清单
 │   └── site-config.json        # 站点配置示例
-├── _posts/                     # Markdown 博客文章归档目录
-├── data/                       # 数据目录（后续可存放 JSON 数据与配置）
-├── assets/                     # 静态资源目录（后续可放头像、封面图）
-└── README.md                   # 清晰的新手部署与维护手册</code></pre>
+├── _posts/                     # Markdown 博客归档（本站不跑 Jekyll，仅作备份）
+├── data/                       # 预留 JSON 数据目录（未来可作单一数据源）
+├── assets/                     # 预留静态资源目录（头像、封面、本地依赖）
+└── README.md                   # 部署与日常维护手册</code></pre>
       </div>
     </section>
 
@@ -565,7 +567,7 @@ def write_json(path, data):
         size: '0.5 KB',
         desc: '站点基础信息配置示例，方便后续扩展为动态 JSON 驱动。',
         mime: 'application/json',
-        content: `{\n  "siteTitle": "cen1344 的个人空间",\n  "author": "cen1344",\n  "github": "https://github.com/cen1344",\n  "pagesUrl": "https://cen1344.github.io",\n  "modules": ["home", "research", "blog", "downloads", "about"],\n  "updatedAt": "2026-12-27"\n}\n`
+        content: `{\n  "siteTitle": "cen1344 的个人空间",\n  "author": "cen1344",\n  "github": "https://github.com/cen1344",\n  "pagesUrl": "https://cen1344.github.io",\n  "modules": ["home", "research", "blog", "downloads", "games", "about"],\n  "updatedAt": "2026-12-27"\n}\n`
       }
     ];
 
