@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cen1344 — 个人主页 · 研究 · 博客 · 资源</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Inter"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { transition: background-color 0.25s ease, color 0.25s ease; }
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .prose-body h3 { font-size: 1.15rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+    .prose-body p { margin: 0.65rem 0; line-height: 1.8; }
+    .prose-body ul { list-style: disc; padding-left: 1.4rem; margin: 0.6rem 0; }
+    .prose-body li { margin: 0.25rem 0; }
+    .prose-body pre {
+      background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 0.75rem;
+      overflow-x: auto; font-size: 0.85rem; line-height: 1.6; margin: 0.85rem 0;
+    }
+    .prose-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em; padding: 0.12rem 0.35rem; border-radius: 0.35rem;
+      background: rgba(100, 116, 139, 0.15);
+    }
+    .prose-body pre code { background: transparent; padding: 0; }
+    .prose-body blockquote {
+      border-left: 3px solid #0ea5e9; padding: 0.5rem 1rem; margin: 0.9rem 0;
+      background: rgba(14, 165, 233, 0.08); border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .nav-active { color: #0284c7; background: rgba(14, 165, 233, 0.1); }
+    .dark .nav-active { color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button data-nav="home" class="flex items-center gap-2.5 text-left group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-black text-sm flex items-center justify-center shadow-sm">C</span>
+        <div>
+          <div class="font-bold text-sm leading-tight group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">cen1344</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">研究 · 博客 · 资源</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <button data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">首页</button>
+        <button data-nav="research" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">研究情况</button>
+        <button data-nav="blog" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">博客</button>
+        <button data-nav="downloads" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">资源下载</button>
+        <button data-nav="games" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">小游戏</button>
+        <button data-nav="about" class="nav-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">关于与架构</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" title="切换语言 / Switch Language" class="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-xs font-bold tracking-wide transition">EN</button>
+        <button id="theme-toggle" title="切换深色/浅色模式" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-base transition">🌙</button>
+        <a href="https://github.com/cen1344" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">
+          GitHub ↗
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm">☰</button>
+      </div>
+    </div>
+
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-2 bg-white dark:bg-slate-950">
+      <div class="flex flex-wrap gap-1.5 text-sm">
+        <button data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg">首页</button>
+        <button data-nav="research" class="nav-btn px-3 py-1.5 rounded-lg">研究情况</button>
+        <button data-nav="blog" class="nav-btn px-3 py-1.5 rounded-lg">博客</button>
+        <button data-nav="downloads" class="nav-btn px-3 py-1.5 rounded-lg">资源下载</button>
+        <button data-nav="games" class="nav-btn px-3 py-1.5 rounded-lg">小游戏</button>
+        <button data-nav="about" class="nav-btn px-3 py-1.5 rounded-lg">关于与架构</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- 1. 首页 -->
+    <section id="view-home" class="view fade-in space-y-10">
+      <div class="rounded-2xl bg-gradient-to-br from-sky-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          cen1344.github.io · 持续更新中
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-4">
+          探索代码、记录研究与分享小工具
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-6">
+          你好，我是 <strong>cen1344</strong>。这是我的个人学术与技术空间，汇集了当前的研究进展、学习博客，以及整理好的可下载脚本、笔记模板与配置文件。
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button data-nav="research" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow-sm transition">查看研究进展</button>
+          <button data-nav="blog" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-sm font-semibold transition">阅读博客文章</button>
+          <button data-nav="downloads" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-sm font-semibold transition">下载小文件资源</button>
+          <button data-nav="games" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-sm font-semibold transition">🎮 玩小游戏</button>
+        </div>
+      </div>
+
+      <!-- 概览数据卡 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">进行中研究</div>
+          <div id="stat-projects" class="text-2xl font-black text-sky-600 dark:text-sky-400">3</div>
+          <div class="text-[11px] text-slate-500 mt-1">含阶段进度与记录</div>
+        </div>
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">博客文章</div>
+          <div id="stat-posts" class="text-2xl font-black text-indigo-600 dark:text-indigo-400">4</div>
+          <div class="text-[11px] text-slate-500 mt-1">支持检索与导出 .md</div>
+        </div>
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">可下载资源</div>
+          <div id="stat-files" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">5</div>
+          <div class="text-[11px] text-slate-500 mt-1">脚本 / 模板 / 配置</div>
+        </div>
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">站点架构</div>
+          <div class="text-2xl font-black text-slate-800 dark:text-white">6 模块</div>
+          <div class="text-[11px] text-slate-500 mt-1">可直接托管 GitHub Pages</div>
+        </div>
+      </div>
+
+      <!-- 双栏精选：最新研究 + 最新文章 -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-base">🔬 当前重点研究</h2>
+            <button data-nav="research" class="text-xs text-sky-600 dark:text-sky-400 hover:underline">全部 →</button>
+          </div>
+          <div id="home-research-list" class="space-y-3"></div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-base">✍️ 最新博客</h2>
+            <button data-nav="blog" class="text-xs text-sky-600 dark:text-sky-400 hover:underline">全部 →</button>
+          </div>
+          <div id="home-blog-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 研究情况 -->
+    <section id="view-research" class="view hidden fade-in space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black">研究情况</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">追踪课题进度、关键里程碑与近期文献阅读笔记（你可在代码里直接改成自己的真实课题）。</p>
+        </div>
+        <div id="research-filters" class="flex flex-wrap gap-1.5">
+          <button data-rfilter="全部" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white">全部</button>
+          <button data-rfilter="进行中" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">进行中</button>
+          <button data-rfilter="已完成" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">已完成</button>
+          <button data-rfilter="计划中" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">计划中</button>
+        </div>
+      </div>
+
+      <div id="research-grid" class="grid md:grid-cols-2 gap-4"></div>
+
+      <!-- GitHub 公开仓库同步区 -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="gh-sync-title" class="font-bold text-lg">GitHub 仓库（cen1344）</h2>
+            <p id="gh-sync-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">已收录公开检索到的仓库；点击右侧按钮可在浏览器中实时拉取你的全部公开 GitHub 仓库。</p>
+          </div>
+          <button id="btn-sync-gh" class="px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">↻ 同步 GitHub 仓库</button>
+        </div>
+        <div id="gh-repos-grid" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 研究时间线 -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6">
+        <h2 class="font-bold text-lg mb-4">近期研究里程碑</h2>
+        <div class="space-y-4 border-l-2 border-sky-200 dark:border-sky-900 pl-5 ml-1">
+          <div class="relative">
+            <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-900"></span>
+            <div class="text-xs font-semibold text-sky-600 dark:text-sky-400">2026-12</div>
+            <div class="font-semibold text-sm">搭建个人 GitHub Pages 研究与博客站点</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">统一归档实验笔记、代码片段与可下载模板，方便长期沉淀与分享。</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900"></span>
+            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">2026-10</div>
+            <div class="font-semibold text-sm">完成基线实验对比与数据分析脚本整理</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">封装了自动化绘图与日志汇总工具，相关示例已放至「资源下载」页。</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-900"></span>
+            <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">2026-08</div>
+            <div class="font-semibold text-sm">确立年度研究方向与文献清单</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">围绕核心问题完成初步文献调研，整理了第一版阅读框架。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 博客 -->
+    <section id="view-blog" class="view hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black">博客文章</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">支持搜索、分类筛选、在线阅读；你还可以新建草稿并导出为 Jekyll <code>.md</code> 文件。</p>
+        </div>
+        <button id="btn-new-post" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow-sm transition">+ 写新文章 / 导出</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="blog-search" type="search" placeholder="搜索文章标题或关键词..." class="flex-1 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        <div id="blog-categories" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="blog-list" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 4. 资源下载 -->
+    <section id="view-downloads" class="view hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black">资源与小文件下载</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">点击即可在线预览内容或直接下载到本地，打包版里也已附上对应的真实文件。</p>
+        </div>
+        <div id="download-filters" class="flex flex-wrap gap-1.5">
+          <button data-dfilter="全部" class="df-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white">全部</button>
+          <button data-dfilter="代码" class="df-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">代码</button>
+          <button data-dfilter="模板" class="df-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">模板</button>
+          <button data-dfilter="清单" class="df-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">清单</button>
+        </div>
+      </div>
+
+      <div id="download-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 4.5 小游戏 -->
+    <section id="view-games" class="view hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black">休闲小游戏</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">研究写累了放松一下。内置即开即玩的《星轨打砖块》，打包版同时收录 3D 剧情空战游戏。</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">得分：<strong id="g-score" class="text-sky-600 dark:text-sky-400 tabular-nums">0</strong></span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">最高：<strong id="g-best" class="text-amber-600 dark:text-amber-400 tabular-nums">0</strong></span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">生命：<strong id="g-lives" class="text-rose-500">❤️❤️❤️</strong></span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col items-center gap-3">
+          <canvas id="mini-game-canvas" width="640" height="400" class="w-full max-w-[640px] rounded-xl bg-slate-950 border border-slate-800 cursor-pointer touch-none"></canvas>
+          <div class="flex flex-wrap items-center justify-between w-full max-w-[640px] gap-2">
+            <div class="flex gap-2">
+              <button id="g-start" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">开始 / 重开</button>
+              <button id="g-pause" class="px-4 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold transition">暂停</button>
+              <button id="g-mute" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold transition">🔊 音效开</button>
+            </div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">操作：鼠标/触控拖动 或 ← → / A D 键</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-gradient-to-br from-indigo-950 to-slate-900 text-white border border-indigo-500/30 p-5 space-y-3">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-semibold">打包版已收录</div>
+            <h3 class="font-black text-lg">《苍穹断刃：星门防线》3D</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">完整的 Three.js 3D 剧情空战射击游戏，包含三个章节、无线电剧情对话、武器升级与最终 Boss 战。</p>
+            <a href="games/skybreaker-3d.html" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">打开独立游戏页 ↗</a>
+            <p class="text-[10px] text-slate-400">注：上传至 GitHub Pages 后即可直接点击进入。</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">怎么添加更多游戏？</div>
+            <p>只需把新的单文件网页游戏（如 <code>tetris.html</code>）放进仓库的 <code>games/</code> 文件夹，再复制上方卡片改下链接就行。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 关于与架构 -->
+    <section id="view-about" class="view hidden fade-in space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-black text-2xl flex items-center justify-center flex-shrink-0">C</div>
+        <div class="space-y-3">
+          <h1 class="text-2xl font-black">关于 cen1344</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            这里是我的个人网站模板，采用简洁的响应式前端架构设计，无需复杂后端即可直接托管在 <strong>GitHub Pages</strong> 上。
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">GitHub Pages</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">HTML + Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Markdown 博客</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">静态资源下载</span>
+          </div>
+          <div class="pt-1">
+            <a href="https://github.com/cen1344" target="_blank" rel="noopener" class="text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline">访问 GitHub 主页 (github.com/cen1344) ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6">
+        <h2 class="font-bold text-lg mb-3">站点文件架构说明</h2>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>cen1344.github.io/
+├── index.html                  # 主站点入口（首页 / 研究 / 博客 / 下载 / 游戏 / 关于）
+├── games/                      # 独立小游戏目录（方便随时新增或单独修改）
+│   └── skybreaker-3d.html      # 3D 剧情空战射击《苍穹断刃：星门防线》
+├── downloads/                  # 真实可下载的小文件目录
+│   ├── python-data-utils.py    # 数据处理小脚本
+│   ├── markdown-cheatsheet.md  # Markdown 写作速查
+│   ├── research-log-tpl.md     # 研究实验记录模板
+│   ├── git-cheatsheet.txt      # Git 常用命令清单
+│   └── site-config.json        # 站点配置示例
+├── _posts/                     # Markdown 博客文章归档目录
+├── data/                       # 数据目录（后续可存放 JSON 数据与配置）
+├── assets/                     # 静态资源目录（后续可放头像、封面图）
+└── README.md                   # 清晰的新手部署与维护手册</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    © 2026 cen1344 · 基于 GitHub Pages 构建的个人研究与博客空间
+  </footer>
+
+  <!-- 文章阅读弹窗 -->
+  <div id="post-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <div id="pm-meta" class="text-xs text-sky-600 dark:text-sky-400 font-semibold mb-1"></div>
+          <h2 id="pm-title" class="text-xl font-black"></h2>
+        </div>
+        <button id="pm-close" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-lg">×</button>
+      </div>
+      <div id="pm-body" class="prose-body p-6 overflow-y-auto text-sm text-slate-700 dark:text-slate-200 flex-1"></div>
+      <div class="px-6 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950/50">
+        <button id="pm-export-md" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">导出为 .md 文件</button>
+        <button id="pm-close-2" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 文件预览弹窗 -->
+  <div id="file-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <h2 id="fm-title" class="font-bold text-base font-mono"></h2>
+          <p id="fm-desc" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="fm-close" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-lg">×</button>
+      </div>
+      <pre id="fm-code" class="p-5 overflow-auto text-xs bg-slate-950 text-slate-100 flex-1 leading-relaxed"></pre>
+      <div class="px-6 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+        <button id="fm-download" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">立即下载</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 写新文章弹窗 -->
+  <div id="composer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-black">写新博客 / 导出 Markdown</h2>
+        <button id="cm-close" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-lg">×</button>
+      </div>
+      <div class="space-y-3">
+        <input id="cm-title" type="text" placeholder="输入文章标题..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="cm-cat" class="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm">
+            <option value="技术">技术</option>
+            <option value="研究笔记">研究笔记</option>
+            <option value="教程">教程</option>
+            <option value="随笔">随笔</option>
+          </select>
+          <input id="cm-date" type="date" class="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <textarea id="cm-content" rows="7" placeholder="在这里写正文（支持空行分段、## 标题、- 列表）..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono"></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="cm-save" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">添加到博客列表</button>
+        <button id="cm-export" class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold transition">保存并下载 .md</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    // ================== 数据源（后续可直接按需修改） ==================
+    const RESEARCH_PROJECTS = [
+      {
+        id: 'r1',
+        title: '轻量级模型推理与部署优化',
+        area: '系统 / AI',
+        status: '进行中',
+        progress: 68,
+        updated: '2026-12',
+        summary: '对比不同量化与剪枝策略在消费级设备上的延迟与精度折中，整理可复现评测脚本。',
+        tags: ['量化', '性能评测', 'Python']
+      },
+      {
+        id: 'r2',
+        title: '多源笔记知识库与自动归档',
+        area: '信息整理',
+        status: '进行中',
+        progress: 45,
+        updated: '2026-12',
+        summary: '设计一套基于 Markdown + Git 的个人研究记录工作流，实现检索与静态网页同步发布。',
+        tags: ['Markdown', '自动化', '工作流']
+      },
+      {
+        id: 'r3',
+        title: '交互式数据可视化模板整理',
+        area: '可视化',
+        status: '已完成',
+        progress: 100,
+        updated: '2026-10',
+        summary: '整理常用实验对比图、折线图和消融实验表格模板，支持一键导出高清矢量图。',
+        tags: ['绘图', '模板', '实验报告']
+      },
+      {
+        id: 'r4',
+        title: '下一阶段文献综述与复现计划',
+        area: '前期调研',
+        status: '计划中',
+        progress: 15,
+        updated: '2026-11',
+        summary: '筛选 2026 年度核心论文并建立统一阅读卡片，计划于下季度开展小规模复现。',
+        tags: ['文献', '复现', '规划']
+      }
+    ];
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'p1',
+        title: '从零搭建我的 GitHub 个人研究与博客空间',
+        category: '教程',
+        date: '2026-12-27',
+        summary: '记录如何把个人主页、研究进展、博客和常用小文件下载整合到一个清晰的静态网站里。',
+        content: `你好！欢迎来到 **cen1344** 的第一篇文章。
+
+### 为什么要整合这四个模块？
+- **首页**提供清晰的第一印象与快速入口
+- **研究情况**持续追踪课题进度与时间线
+- **博客**用于沉淀思考、踩坑和教程
+- **资源下载**方便直接分享小脚本、模板和速查清单
+
+### 如何持续更新？
+你可以直接点击页面右上角的「写新文章 / 导出」，写好后导出为 \`.md\` 文件放到 GitHub 仓库的 \`_posts/\` 目录中，长期备份更安心。`
+      },
+      {
+        id: 'p2',
+        title: '实验记录规范：让三个月前的自己也能看懂结果',
+        category: '研究笔记',
+        date: '2026-12-20',
+        summary: '分享我日常使用的最小化实验记录模板，重点记录配置、指标与异常结论。',
+        content: `做研究最怕的不是实验失败，而是过了一个月忘记某组结果是用什么参数跑出来的。
+
+> 每次只改一个变量，并把改动动机写在结果之前。
+
+### 必备的 4 个字段
+- 实验日期与代码版本（Git commit）
+- 核心配置与数据切分方式
+- 关键指标对比表
+- 一句话结论与下一步假设
+
+我已经把完整模板放进了「资源下载」页面的 \`research-log-tpl.md\`，可以直接下载使用。`
+      },
+      {
+        id: 'p3',
+        title: '常用 Python 数据清洗小片段整理',
+        category: '技术',
+        date: '2026-12-12',
+        summary: '几个高频用到的 JSON / CSV 读写和统计小函数，减少重复查文档的时间。',
+        content: `整理几个平时写实验脚本最常用的小函数：
+
+\`\`\`python
+import json
+from pathlib import Path
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+def write_json(path, data):
+    Path(path).write_text(
+        json.dumps(data, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+\`\`\`
+
+完整版脚本同样可以在「资源下载」页获取。`
+      },
+      {
+        id: 'p4',
+        title: '年度随笔：把零散的好奇心变成长期资产',
+        category: '随笔',
+        date: '2026-12-01',
+        summary: '比起追求完美的排版，持续输出和及时归档才是个人网站最大的价值。',
+        content: `过去很多想法只停留在聊天记录或零散的草稿里，过一阵子就再也找不到了。
+
+搭这个网站不是为了炫技，而是给自己一个**随时可以回来翻阅的安静角落**。哪怕是一段 10 行的小代码，或者一篇 200 字的阅读笔记，只要写下来并整理好，就已经很有价值了。`
+      }
+    ];
+
+    const DOWNLOAD_FILES = [
+      {
+        id: 'f1',
+        name: 'python-data-utils.py',
+        category: '代码',
+        size: '1.1 KB',
+        desc: '常用的 JSON/CSV 读写与实验均值统计小脚本，零第三方依赖。',
+        mime: 'text/x-python',
+        content: `"""cen1344 常用 Python 数据工具函数（零第三方依赖）"""\nimport csv\nimport json\nfrom pathlib import Path\nfrom statistics import mean\n\n\ndef load_json(path: str):\n    return json.loads(Path(path).read_text(encoding="utf-8"))\n\n\ndef save_json(path: str, data):\n    Path(path).parent.mkdir(parents=True, exist_ok=True)\n    Path(path).write_text(\n        json.dumps(data, ensure_ascii=False, indent=2),\n        encoding="utf-8",\n    )\n\n\ndef load_csv_dicts(path: str):\n    with open(path, "r", encoding="utf-8-sig", newline="") as f:\n        return list(csv.DictReader(f))\n\n\ndef summarize_metric(values):\n    vals = [float(v) for v in values]\n    return {\n        "count": len(vals),\n        "mean": round(mean(vals), 4),\n        "min": round(min(vals), 4),\n        "max": round(max(vals), 4),\n    }\n\n\nif __name__ == "__main__":\n    print(summarize_metric([0.82, 0.85, 0.84, 0.87]))\n`
+      },
+      {
+        id: 'f2',
+        name: 'research-log-tpl.md',
+        category: '模板',
+        size: '0.8 KB',
+        desc: '简洁的研究与实验记录 Markdown 模板，包含假设、配置与结论区。',
+        mime: 'text/markdown',
+        content: `# 实验记录：[实验名称]\n\n- **日期**：YYYY-MM-DD\n- **代码版本**：commit hash\n- **负责人**：cen1344\n\n## 1. 实验目的与假设\n说明本次改动要验证的核心问题。\n\n## 2. 关键配置\n- 数据集：\n- 核心参数：\n- 运行环境：\n\n## 3. 结果对比\n| 方案 | 指标 A | 指标 B | 备注 |\n| :--- | :--- | :--- | :--- |\n| 基线 | - | - | - |\n| 新方案 | - | - | - |\n\n## 4. 结论与下一步\n- 本次发现：\n- 待排查问题：\n`
+      },
+      {
+        id: 'f3',
+        name: 'markdown-cheatsheet.md',
+        category: '清单',
+        size: '0.7 KB',
+        desc: '写博客和整理文档常用的 Markdown 语法一页速查表。',
+        mime: 'text/markdown',
+        content: `# Markdown 速查清单\n\n## 标题\n\`# 一级\` / \`## 二级\` / \`### 三级\`\n\n## 强调\n- \`**加粗**\` -> **加粗**\n- \`*斜体*\` -> *斜体*\n- \`~~删除线~~\` -> ~~删除线~~\n\n## 列表与任务\n- 无序项：\`- 内容\`\n- 有序项：\`1. 内容\`\n- 任务项：\`- [x] 已完成\`\n\n## 链接与引用\n- 链接：\`[GitHub](https://github.com/cen1344)\`\n- 引用：\`> 一段引用文字\`\n\n## 代码块\n使用三个反引号 \`\`\` 包裹，并在开头注明语言（如 python、bash）。\n`
+      },
+      {
+        id: 'f4',
+        name: 'git-cheatsheet.txt',
+        category: '清单',
+        size: '0.6 KB',
+        desc: '维护 GitHub Pages 仓库最高频用到的 Git 命令。',
+        mime: 'text/plain',
+        content: `Git 常用命令速查 (GitHub Pages 维护)\n====================================\n\n# 克隆仓库\ngit clone https://github.com/cen1344/cen1344.github.io.git\n\n# 查看改动状态\ngit status\n\n# 添加全部修改并提交\ngit add .\ngit commit -m "update: 新增博客文章与资源"\n\n# 推送到 GitHub 上线\ngit push origin main\n\n# 拉取云端最新改动\ngit pull origin main\n`
+      },
+      {
+        id: 'f5',
+        name: 'site-config.json',
+        category: '模板',
+        size: '0.5 KB',
+        desc: '站点基础信息配置示例，方便后续扩展为动态 JSON 驱动。',
+        mime: 'application/json',
+        content: `{\n  "siteTitle": "cen1344 的个人空间",\n  "author": "cen1344",\n  "github": "https://github.com/cen1344",\n  "pagesUrl": "https://cen1344.github.io",\n  "modules": ["home", "research", "blog", "downloads", "about"],\n  "updatedAt": "2026-12-27"\n}\n`
+      }
+    ];
+
+    // ================== 状态与本地存储 ==================
+    const POSTS_KEY = 'cen1344_custom_posts_v1';
+    const THEME_KEY = 'cen1344_theme_v1';
+
+    let customPosts = [];
+    try { customPosts = JSON.parse(localStorage.getItem(POSTS_KEY) || '[]') || []; } catch (e) {}
+    let allPosts = [...customPosts, ...DEFAULT_POSTS];
+
+    let activeResearchFilter = '全部';
+    let activeBlogCat = '全部';
+    let activeDownloadFilter = '全部';
+    let currentReadingPost = null;
+    let currentPreviewFile = null;
+
+    // ================== 工具函数 ==================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+      showToast(`已开始下载：${filename}`);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function simpleMarkdownToHtml(md) {
+      const blocks = md.split(/```([\s\S]*?)```/g);
+      return blocks.map((part, idx) => {
+        if (idx % 2 === 1) {
+          const lines = part.split('\n');
+          const code = lines.slice(1).join('\n') || part;
+          return `<pre><code>${escapeHtml(code.trim())}</code></pre>`;
+        }
+        return escapeHtml(part)
+          .replace(/^### (.*)$/gm, '<h3>$1</h3>')
+          .replace(/^## (.*)$/gm, '<h3>$1</h3>')
+          .replace(/^&gt; (.*)$/gm, '<blockquote>$1</blockquote>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/^- (.*)$/gm, '<li>$1</li>')
+          .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+          .split(/\n{2,}/)
+          .map(p => p.trim())
+          .filter(Boolean)
+          .map(p => p.startsWith('<h3') || p.startsWith('<ul') || p.startsWith('<blockquote') ? p : `<p>${p.replace(/\n/g, '<br>')}</p>`)
+          .join('');
+      }).join('');
+    }
+
+    // ================== 视图切换 ==================
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById(`view-${name}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('nav-active', btn.dataset.nav === name);
+      });
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', () => switchView(el.dataset.nav));
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // 深浅色切换
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(mode) {
+      const dark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      themeToggle.textContent = dark ? '☀️' : '🌙';
+    }
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => {
+      savedTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(savedTheme);
+      try { localStorage.setItem(THEME_KEY, savedTheme); } catch (e) {}
+    });
+
+
+    // ================== 中英文双语切换引擎 (ZH / EN) ==================
+    const LANG_KEY = 'cen1344_lang_v1';
+    let currentLang = 'zh';
+    try { currentLang = localStorage.getItem(LANG_KEY) || 'zh'; } catch (e) {}
+
+    const I18N_UI = {
+      zh: {
+        pageTitle: 'cen1344 — 个人主页 · 研究 · 博客 · 资源',
+        brandSub: '研究 · 博客 · 资源',
+        nav: { home: '首页', research: '研究情况', blog: '博客', downloads: '资源下载', games: '小游戏', about: '关于与架构' },
+        heroBadge: 'cen1344.github.io · 持续更新中',
+        heroTitle: '探索代码、记录研究与分享小工具',
+        heroDesc: '你好，我是 cen1344。这是我的个人学术与技术空间，汇集了当前的研究进展、学习博客，以及整理好的可下载脚本、笔记模板与配置文件。',
+        heroBtns: ['查看研究进展', '阅读博客文章', '下载小文件资源', '🎮 玩小游戏'],
+        statLabels: [
+          ['进行中研究', '含阶段进度与记录'],
+          ['博客文章', '支持检索与导出 .md'],
+          ['可下载资源', '脚本 / 模板 / 配置'],
+          ['站点架构', '可直接托管 GitHub Pages']
+        ],
+        statModuleVal: '6 模块',
+        homeSecResearch: '🔬 当前重点研究',
+        homeSecBlog: '✍️ 最新博客',
+        viewAll: '全部 →',
+        researchTitle: '研究情况',
+        researchDesc: '追踪课题进度、关键里程碑与近期文献阅读笔记（你可在代码里直接改成自己的真实课题）。',
+        milestoneTitle: '近期研究里程碑',
+        blogTitle: '博客文章',
+        blogDesc: '支持搜索、分类筛选、在线阅读；你还可以新建草稿并导出为 Jekyll .md 文件。',
+        newPostBtn: '+ 写新文章 / 导出',
+        searchPh: '搜索文章标题或关键词...',
+        readMore: '阅读全文 →',
+        dlTitle: '资源与小文件下载',
+        dlDesc: '点击即可在线预览内容或直接下载到本地，打包版里也已附上对应的真实文件。',
+        previewBtn: '在线预览',
+        dlBtn: '下载',
+        gamesTitle: '休闲小游戏',
+        gamesDesc: '研究写累了放松一下。内置即开即玩的《星轨打砖块》，打包版同时收录 3D 剧情空战游戏。',
+        gStart: '开始 / 重开',
+        gPause: '暂停',
+        gResume: '继续',
+        gMuteOn: '🔊 音效开',
+        gMuteOff: '🔇 静音',
+        gHint: '操作：鼠标/触控拖动 或 ← → / A D 键',
+        g3dBadge: '打包版已收录',
+        g3dTitle: '《苍穹断刃：星门防线》3D',
+        g3dDesc: '完整的 Three.js 3D 剧情空战射击游戏，包含三个章节、无线电剧情对话、武器升级与最终 Boss 战。',
+        g3dBtn: '打开独立游戏页 ↗',
+        g3dNote: '注：上传至 GitHub Pages 后即可直接点击进入。',
+        gAddTitle: '怎么添加更多游戏？',
+        aboutTitle: '关于 cen1344',
+        aboutDesc: '这里是我的个人网站模板，采用简洁的响应式前端架构设计，无需复杂后端即可直接托管在 GitHub Pages 上。',
+        aboutLink: '访问 GitHub 主页 (github.com/cen1344) ↗',
+        treeTitle: '站点文件架构说明',
+        footer: '© 2026 cen1344 · 基于 GitHub Pages 构建的个人研究与博客空间',
+        exportMd: '导出为 .md 文件',
+        close: '关闭',
+        dlNow: '立即下载',
+        cmTitle: '写新博客 / 导出 Markdown',
+        cmTitlePh: '输入文章标题...',
+        cmContentPh: '在这里写正文（支持空行分段、## 标题、- 列表）...',
+        cmSave: '添加到博客列表',
+        cmExport: '保存并下载 .md',
+        progressLabel: '完成进度',
+        updatedPrefix: '更新于 ',
+        statusMap: { '全部': '全部', '进行中': '进行中', '已完成': '已完成', '计划中': '计划中' },
+        dlCatMap: { '全部': '全部', '代码': '代码', '模板': '模板', '清单': '清单' },
+        blogCatMap: { '全部': '全部', '教程': '教程', '研究笔记': '研究笔记', '技术': '技术', '随笔': '随笔' },
+        noPosts: '没有找到匹配的文章，换个关键词试试吧。',
+        gOverlayIdle: '星轨打砖块',
+        langBtnLabel: 'EN'
+      },
+      en: {
+        pageTitle: 'cen1344 — Home · Research · Blog · Downloads',
+        brandSub: 'Research · Blog · Files',
+        nav: { home: 'Home', research: 'Research', blog: 'Blog', downloads: 'Downloads', games: 'Games', about: 'About' },
+        heroBadge: 'cen1344.github.io · Continuously Updated',
+        heroTitle: 'Explore Code, Track Research & Share Tools',
+        heroDesc: 'Hi, I am cen1344. This is my personal academic and tech space featuring ongoing research progress, blog notes, and downloadable scripts, templates, and cheat-sheets.',
+        heroBtns: ['View Research', 'Read Blog', 'Browse Downloads', '🎮 Play Games'],
+        statLabels: [
+          ['Active Projects', 'With progress & logs'],
+          ['Blog Posts', 'Searchable & export .md'],
+          ['Downloads', 'Scripts / Templates / Lists'],
+          ['Architecture', 'GitHub Pages ready']
+        ],
+        statModuleVal: '6 Modules',
+        homeSecResearch: '🔬 Featured Research',
+        homeSecBlog: '✍️ Latest Posts',
+        viewAll: 'All →',
+        researchTitle: 'Research Overview',
+        researchDesc: 'Track project progress, milestones, and reading notes (easily replaceable with your own topics in code).',
+        milestoneTitle: 'Recent Milestones',
+        blogTitle: 'Blog Articles',
+        blogDesc: 'Search, filter by category, read online, or draft a new post and export it as a Jekyll .md file.',
+        newPostBtn: '+ New Post / Export',
+        searchPh: 'Search post title or keywords...',
+        readMore: 'Read more →',
+        dlTitle: 'Small Files & Downloads',
+        dlDesc: 'Preview inline or download directly. The packaged ZIP also includes real files inside downloads/.',
+        previewBtn: 'Preview',
+        dlBtn: 'Download',
+        gamesTitle: 'Mini Games',
+        gamesDesc: 'Take a quick break. Play Neon Breakout right here, or launch the 3D space shooter included in the ZIP package.',
+        gStart: 'Start / Restart',
+        gPause: 'Pause',
+        gResume: 'Resume',
+        gMuteOn: '🔊 Sound On',
+        gMuteOff: '🔇 Muted',
+        gHint: 'Controls: Mouse/Touch drag or ← → / A D keys',
+        g3dBadge: 'Included in ZIP',
+        g3dTitle: 'Skybreaker 3D: Star-Gate',
+        g3dDesc: 'A complete Three.js 3D story-driven fighter jet shooter with 3 chapters, radio dialogues, upgrades, and a boss fight.',
+        g3dBtn: 'Open Standalone Game ↗',
+        g3dNote: 'Note: works directly after uploading to GitHub Pages.',
+        gAddTitle: 'How to add more games?',
+        aboutTitle: 'About cen1344',
+        aboutDesc: 'A clean, responsive personal website template designed to be hosted directly on GitHub Pages with zero backend.',
+        aboutLink: 'Visit GitHub (github.com/cen1344) ↗',
+        treeTitle: 'Site File Architecture',
+        footer: '© 2026 cen1344 · Personal Research & Blog Space on GitHub Pages',
+        exportMd: 'Export as .md',
+        close: 'Close',
+        dlNow: 'Download Now',
+        cmTitle: 'Write New Post / Export Markdown',
+        cmTitlePh: 'Enter article title...',
+        cmContentPh: 'Write your content here (blank lines for paragraphs, ## headings, - lists)...',
+        cmSave: 'Add to Blog List',
+        cmExport: 'Save & Download .md',
+        progressLabel: 'Progress',
+        updatedPrefix: 'Updated ',
+        statusMap: { '全部': 'All', '进行中': 'In Progress', '已完成': 'Completed', '计划中': 'Planned' },
+        dlCatMap: { '全部': 'All', '代码': 'Code', '模板': 'Template', '清单': 'Checklist' },
+        blogCatMap: { '全部': 'All', '教程': 'Guide', '研究笔记': 'Research', '技术': 'Tech', '随笔': 'Essay' },
+        noPosts: 'No matching articles found. Try another keyword.',
+        gOverlayIdle: 'Neon Breakout',
+        langBtnLabel: '中文'
+      }
+    };
+
+    const EN_RESEARCH = {
+      r1: {
+        title: 'Lightweight Model Inference & Deployment',
+        area: 'Systems / AI',
+        summary: 'Benchmarking quantization and pruning trade-offs between latency and accuracy on consumer hardware.',
+        tags: ['Quantization', 'Benchmark', 'Python']
+      },
+      r2: {
+        title: 'Multi-Source Note Knowledge Base & Sync',
+        area: 'Knowledge Mgmt',
+        summary: 'Designing a Markdown + Git workflow for personal research logs with automated static publishing.',
+        tags: ['Markdown', 'Automation', 'Workflow']
+      },
+      r3: {
+        title: 'Interactive Data Visualization Templates',
+        area: 'Visualization',
+        summary: 'Curated comparison charts, line plots, and ablation table templates ready for paper figures.',
+        tags: ['Plotting', 'Templates', 'Reports']
+      },
+      r4: {
+        title: 'Next-Phase Literature Review & Reproduction',
+        area: 'Early Research',
+        summary: 'Selecting key 2026 papers and building a structured reading card deck for upcoming reproduction.',
+        tags: ['Papers', 'Repro', 'Planning']
+      }
+    };
+
+    const EN_POSTS = {
+      p1: {
+        title: 'Building My Personal GitHub Research & Blog Space',
+        summary: 'How I combined a homepage, research tracker, blog, and small-file downloads into one clean static site.',
+        content: `Hello! Welcome to the first article by **cen1344**.\n\n### Why combine these modules?\n- **Home** gives a clear overview and quick shortcuts\n- **Research** tracks project progress and milestones\n- **Blog** stores notes, lessons learned, and guides\n- **Downloads** shares small scripts, templates, and cheat-sheets\n\n### Keeping it updated\nUse **+ New Post / Export** to draft directly in the browser and download a Jekyll-ready \`.md\` file for \`_posts/\`.`
+      },
+      p2: {
+        title: 'Research Log Conventions Your Future Self Can Read',
+        summary: 'A minimal experiment log template focused on configuration, metrics, and concise conclusions.',
+        content: `The hardest part of research isn't failed runs—it's forgetting what changed a month later.\n\n> Change one variable at a time, and write down the motivation before the results.\n\n### 4 essential fields\n- Date and Git commit version\n- Core config and dataset split\n- Metric comparison table\n- One-line takeaway and next hypothesis\n\nGrab the full \`research-log-tpl.md\` template in the **Downloads** tab.`
+      },
+      p3: {
+        title: 'Handy Python Snippets for Data Cleaning',
+        summary: 'A few lightweight JSON/CSV read-write and summary helpers with zero third-party dependencies.',
+        content: `A few everyday helpers for experiment scripts:\n\n\`\`\`python\nimport json\nfrom pathlib import Path\n\ndef read_json(path):\n    return json.loads(Path(path).read_text(encoding="utf-8"))\n\ndef write_json(path, data):\n    Path(path).write_text(\n        json.dumps(data, ensure_ascii=False, indent=2),\n        encoding="utf-8"\n    )\n\`\`\`\n\nThe full script is available under **Downloads**.`
+      },
+      p4: {
+        title: 'Year-End Note: Turning Curiosity into Lasting Assets',
+        summary: 'Consistent writing and simple archiving matter far more than chasing perfect layout tweaks.',
+        content: `Good ideas easily disappear inside chat logs and scattered drafts.\n\nThis site is simply a **quiet corner to revisit and build upon**. Even a 10-line snippet or a 200-word reading note becomes valuable once saved and organized.`
+      }
+    };
+
+    const EN_FILES = {
+      f1: 'Common JSON/CSV read-write and metric summary helper script in pure Python.',
+      f2: 'Minimal Markdown template for research and experiment logs.',
+      f3: 'One-page Markdown syntax quick reference for blogging and notes.',
+      f4: 'Most frequently used Git commands for maintaining GitHub Pages.',
+      f5: 'Sample site metadata JSON configuration for future dynamic extensions.'
+    };
+
+    function tUI() { return I18N_UI[currentLang]; }
+    function getResearchViewItem(r) {
+      if (currentLang === 'en' && EN_RESEARCH[r.id]) {
+        return { ...r, ...EN_RESEARCH[r.id] };
+      }
+      return r;
+    }
+    function getPostViewItem(p) {
+      if (currentLang === 'en' && EN_POSTS[p.id]) {
+        return { ...p, ...EN_POSTS[p.id] };
+      }
+      return p;
+    }
+    function getFileDesc(f) {
+      return (currentLang === 'en' && EN_FILES[f.id]) ? EN_FILES[f.id] : f.desc;
+    }
+
+    function applyLanguageUI() {
+      const ui = tUI();
+      document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+      document.title = ui.pageTitle;
+      const langBtn = document.getElementById('lang-toggle');
+      if (langBtn) langBtn.textContent = ui.langBtnLabel;
+
+      const brandSub = document.querySelector('header button[data-nav="home"] .text-\\[11px\\]');
+      if (brandSub) brandSub.textContent = ui.brandSub;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (ui.nav[btn.dataset.nav]) btn.textContent = ui.nav[btn.dataset.nav];
+      });
+
+      const badge = document.querySelector('#view-home .rounded-full');
+      if (badge) badge.lastChild.textContent = ' ' + ui.heroBadge;
+      const h1 = document.querySelector('#view-home h1');
+      if (h1) h1.textContent = ui.heroTitle;
+      const heroDesc = document.querySelector('#view-home p.max-w-2xl');
+      if (heroDesc) heroDesc.textContent = ui.heroDesc;
+      document.querySelectorAll('#view-home .flex-wrap.gap-3 button').forEach((b, i) => {
+        if (ui.heroBtns[i]) b.textContent = ui.heroBtns[i];
+      });
+
+      document.querySelectorAll('#view-home .grid.grid-cols-2 > div').forEach((card, i) => {
+        const pair = ui.statLabels[i];
+        if (!pair) return;
+        const top = card.querySelector('.text-xs');
+        const sub = card.querySelector('.text-\\[11px\\]');
+        if (top) top.textContent = pair[0];
+        if (sub) sub.textContent = pair[1];
+        if (i === 3) {
+          const val = card.querySelector('.text-2xl');
+          if (val) val.textContent = ui.statModuleVal;
+        }
+      });
+
+      const homeH2s = document.querySelectorAll('#view-home h2');
+      if (homeH2s[0]) homeH2s[0].textContent = ui.homeSecResearch;
+      if (homeH2s[1]) homeH2s[1].textContent = ui.homeSecBlog;
+      document.querySelectorAll('#view-home .hover\\:underline').forEach(b => b.textContent = ui.viewAll);
+
+      const rH1 = document.querySelector('#view-research h1');
+      if (rH1) rH1.textContent = ui.researchTitle;
+      const rP = document.querySelector('#view-research p.text-sm');
+      if (rP) rP.textContent = ui.researchDesc;
+      const rH2 = document.querySelector('#view-research h2');
+      if (rH2) rH2.textContent = ui.milestoneTitle;
+      document.querySelectorAll('.rf-btn').forEach(b => {
+        b.textContent = ui.statusMap[b.dataset.rfilter] || b.dataset.rfilter;
+      });
+
+      const bH1 = document.querySelector('#view-blog h1');
+      if (bH1) bH1.textContent = ui.blogTitle;
+      const bP = document.querySelector('#view-blog p.text-sm');
+      if (bP) bP.textContent = ui.blogDesc;
+      const newBtn = document.getElementById('btn-new-post');
+      if (newBtn) newBtn.textContent = ui.newPostBtn;
+      const sInput = document.getElementById('blog-search');
+      if (sInput) sInput.placeholder = ui.searchPh;
+
+      const dH1 = document.querySelector('#view-downloads h1');
+      if (dH1) dH1.textContent = ui.dlTitle;
+      const dP = document.querySelector('#view-downloads p.text-sm');
+      if (dP) dP.textContent = ui.dlDesc;
+      document.querySelectorAll('.df-btn').forEach(b => {
+        b.textContent = ui.dlCatMap[b.dataset.dfilter] || b.dataset.dfilter;
+      });
+
+      const gH1 = document.querySelector('#view-games h1');
+      if (gH1) gH1.textContent = ui.gamesTitle;
+      const gP = document.querySelector('#view-games p.text-sm');
+      if (gP) gP.textContent = ui.gamesDesc;
+      const gs = document.getElementById('g-start');
+      if (gs) gs.textContent = ui.gStart;
+      const gp = document.getElementById('g-pause');
+      if (gp) gp.textContent = ui.gPause;
+      const g3d = document.querySelector('#view-games .bg-gradient-to-br');
+      if (g3d) {
+        const b = g3d.querySelector('.rounded-full');
+        const h3 = g3d.querySelector('h3');
+        const ps = g3d.querySelectorAll('p');
+        const btn = g3d.querySelector('button, a');
+        if (b) b.textContent = ui.g3dBadge;
+        if (h3) h3.textContent = ui.g3dTitle;
+        if (ps[0]) ps[0].textContent = ui.g3dDesc;
+        if (btn) btn.textContent = ui.g3dBtn;
+        if (ps[1]) ps[1].textContent = ui.g3dNote;
+      }
+
+      const aH1 = document.querySelector('#view-about h1');
+      if (aH1) aH1.textContent = ui.aboutTitle;
+      const aP = document.querySelector('#view-about p.text-sm');
+      if (aP) aP.textContent = ui.aboutDesc;
+      const aLink = document.querySelector('#view-about a');
+      if (aLink) aLink.textContent = ui.aboutLink;
+      const aH2 = document.querySelector('#view-about h2');
+      if (aH2) aH2.textContent = ui.treeTitle;
+
+      const footer = document.querySelector('footer');
+      if (footer) footer.textContent = ui.footer;
+
+      document.getElementById('pm-export-md').textContent = ui.exportMd;
+      document.getElementById('pm-close-2').textContent = ui.close;
+      document.getElementById('fm-download').textContent = ui.dlNow;
+      document.querySelector('#composer-modal h2').textContent = ui.cmTitle;
+      document.getElementById('cm-title').placeholder = ui.cmTitlePh;
+      document.getElementById('cm-content').placeholder = ui.cmContentPh;
+      document.getElementById('cm-save').textContent = ui.cmSave;
+      document.getElementById('cm-export').textContent = ui.cmExport;
+
+      renderHome();
+      renderResearch();
+      renderBlogCategories();
+      renderBlogList();
+      renderDownloads();
+      if (typeof renderGithubRepos === "function") renderGithubRepos();
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+  
+    // ================== GitHub 公开仓库展示与实时同步 ==================
+    let githubRepos = [
+      {
+        name: 'fh_data',
+        full_name: 'cen1344/fh_data',
+        html_url: 'https://github.com/cen1344/fh_data',
+        description: '',
+        language: '',
+        stargazers_count: null,
+        updated_at: ''
+      }
+    ];
+
+    function renderGithubRepos() {
+      const grid = document.getElementById('gh-repos-grid');
+      if (!grid) return;
+      const isEn = currentLang === 'en';
+      const titleEl = document.getElementById('gh-sync-title');
+      const descEl = document.getElementById('gh-sync-desc');
+      const btnEl = document.getElementById('btn-sync-gh');
+      if (titleEl) titleEl.textContent = isEn ? 'GitHub Repositories (cen1344)' : 'GitHub 仓库（cen1344）';
+      if (descEl) descEl.textContent = isEn
+        ? 'Showing verified public repos; click sync to load all your public GitHub repositories directly in the browser.'
+        : '已收录公开检索到的仓库；点击右侧按钮可在浏览器中实时拉取你的全部公开 GitHub 仓库。';
+      if (btnEl && !btnEl.disabled) btnEl.textContent = isEn ? '↻ Sync GitHub Repos' : '↻ 同步 GitHub 仓库';
+
+      grid.innerHTML = githubRepos.map(repo => {
+        const desc = repo.description || (isEn ? 'Open on GitHub to view details & README.' : '点击打开 GitHub 查看仓库详情与 README。');
+        const updated = repo.updated_at ? repo.updated_at.slice(0, 10) : '';
+        return `
+          <a href="${repo.html_url}" target="_blank" rel="noopener" class="block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 hover:border-sky-400 transition">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-bold text-sm font-mono text-sky-700 dark:text-sky-300 truncate">${escapeHtml(repo.full_name || repo.name)}</span>
+              <span class="text-xs text-slate-400">↗</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-2">${escapeHtml(desc)}</p>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+              ${repo.language ? `<span>● ${escapeHtml(repo.language)}</span>` : ''}
+              ${repo.stargazers_count !== null && repo.stargazers_count !== undefined ? `<span>★ ${repo.stargazers_count}</span>` : ''}
+              ${updated ? `<span>${isEn ? 'Updated ' : '更新 '}${updated}</span>` : ''}
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    async function syncGithubRepos() {
+      const btn = document.getElementById('btn-sync-gh');
+      const isEn = currentLang === 'en';
+      if (btn) { btn.disabled = true; btn.textContent = isEn ? 'Syncing...' : '同步中...'; }
+      try {
+        const res = await fetch('https://api.github.com/users/cen1344/repos?sort=updated&per_page=12');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          githubRepos = data.map(r => ({
+            name: r.name,
+            full_name: r.full_name,
+            html_url: r.html_url,
+            description: r.description || '',
+            language: r.language || '',
+            stargazers_count: r.stargazers_count ?? 0,
+            updated_at: r.updated_at || ''
+          }));
+          renderGithubRepos();
+          showToast(isEn ? `Synced ${githubRepos.length} repositories` : `已同步 ${githubRepos.length} 个公开仓库`);
+        } else {
+          showToast(isEn ? 'No public repositories returned' : '未返回更多公开仓库');
+        }
+      } catch (e) {
+        showToast(isEn ? 'Unable to reach GitHub API in this preview' : '当前预览环境无法连接 GitHub API，部署到 GitHub Pages 后可正常同步');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = isEn ? '↻ Sync GitHub Repos' : '↻ 同步 GitHub 仓库'; }
+      }
+    }
+
+    document.getElementById('btn-sync-gh').addEventListener('click', syncGithubRepos);
+
+    applyLanguageUI();
+    renderGithubRepos();
+      showToast(currentLang === 'en' ? 'Switched to English' : '已切换为中文');
+    });
+
+    // ================== 渲染各模块 ==================
+    function statusBadgeClass(status) {
+      if (status === '进行中') return 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300';
+      if (status === '已完成') return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300';
+      return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+    }
+
+    function renderHome() {
+      document.getElementById('stat-projects').textContent = RESEARCH_PROJECTS.filter(r => r.status === '进行中').length;
+      document.getElementById('stat-posts').textContent = allPosts.length;
+      document.getElementById('stat-files').textContent = DOWNLOAD_FILES.length;
+
+      document.getElementById('home-research-list').innerHTML = RESEARCH_PROJECTS.slice(0, 3).map(getResearchViewItem).map(r => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="font-semibold text-sm">${escapeHtml(r.title)}</div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${statusBadgeClass(r.status)}">${tUI().statusMap[r.status] || r.status}</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-2">
+            <div class="h-full bg-sky-500 rounded-full" style="width:${r.progress}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('home-blog-list').innerHTML = allPosts.slice(0, 3).map(getPostViewItem).map(p => `
+        <button data-open-post="${p.id}" class="w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-sky-400 transition block">
+          <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+            <span class="text-sky-600 dark:text-sky-400 font-semibold">${escapeHtml(tUI().blogCatMap[p.category] || p.category)}</span>
+            <span>${p.date}</span>
+          </div>
+          <div class="font-semibold text-sm">${escapeHtml(p.title)}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderResearch() {
+      const list = activeResearchFilter === '全部'
+        ? RESEARCH_PROJECTS
+        : RESEARCH_PROJECTS.filter(r => r.status === activeResearchFilter);
+
+      document.getElementById('research-grid').innerHTML = list.map(getResearchViewItem).map(r => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(r.area)} · ${tUI().updatedPrefix}${r.updated}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${statusBadgeClass(r.status)}">${tUI().statusMap[r.status] || r.status}</span>
+            </div>
+            <h3 class="font-bold text-base mb-1.5">${escapeHtml(r.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(r.summary)}</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1 font-semibold">
+              <span class="text-slate-500">${tUI().progressLabel}</span>
+              <span class="text-sky-600 dark:text-sky-400">${r.progress}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full" style="width:${r.progress}%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${r.tags.map(t => `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-600 dark:text-slate-300">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBlogCategories() {
+      const cats = ['全部', ...Array.from(new Set(allPosts.map(p => p.category)))];
+      document.getElementById('blog-categories').innerHTML = cats.map(c => `
+        <button data-bcat="${escapeHtml(c)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          c === activeBlogCat
+            ? 'bg-sky-600 text-white'
+            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400'
+        }">${escapeHtml(tUI().blogCatMap[c] || c)}</button>
+      `).join('');
+    }
+
+    function renderBlogList() {
+      const q = document.getElementById('blog-search').value.trim().toLowerCase();
+      const list = allPosts.filter(p => {
+        const matchCat = activeBlogCat === '全部' || p.category === activeBlogCat;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.content.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const container = document.getElementById('blog-list');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-500">${tUI().noPosts}</div>`;
+        return;
+      }
+      container.innerHTML = list.map(getPostViewItem).map(p => `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between gap-3 hover:border-sky-400/70 transition">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 font-semibold">${escapeHtml(tUI().blogCatMap[p.category] || p.category)}</span>
+              <span class="text-slate-500">${p.date}</span>
+            </div>
+            <h3 class="font-bold text-base mb-1.5">${escapeHtml(p.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(p.summary)}</p>
+          </div>
+          <div class="pt-1">
+            <button data-open-post="${p.id}" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">${tUI().readMore}</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDownloads() {
+      const list = activeDownloadFilter === '全部'
+        ? DOWNLOAD_FILES
+        : DOWNLOAD_FILES.filter(f => f.category === activeDownloadFilter);
+
+      document.getElementById('download-list').innerHTML = list.map(f => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">${escapeHtml(tUI().dlCatMap[f.category] || f.category)}</span>
+              <span class="text-[11px] text-slate-500 font-mono">${f.size}</span>
+            </div>
+            <div class="font-bold text-sm font-mono break-all mb-1.5">${escapeHtml(f.name)}</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(getFileDesc(f))}</p>
+          </div>
+          <div class="flex gap-2">
+            <button data-preview-file="${f.id}" class="flex-1 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-xs font-semibold transition">${tUI().previewBtn}</button>
+            <button data-download-file="${f.id}" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">${tUI().dlBtn}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ================== 交互事件 ==================
+    document.getElementById('research-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-rfilter]');
+      if (!btn) return;
+      activeResearchFilter = btn.dataset.rfilter;
+      document.querySelectorAll('.rf-btn').forEach(b => {
+        b.className = b.dataset.rfilter === activeResearchFilter
+          ? 'rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white'
+          : 'rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700';
+      });
+      renderResearch();
+    });
+
+    document.getElementById('blog-categories').addEventListener('click', e => {
+      const btn = e.target.closest('[data-bcat]');
+      if (!btn) return;
+      activeBlogCat = btn.dataset.bcat;
+      renderBlogCategories();
+      renderBlogList();
+    });
+    document.getElementById('blog-search').addEventListener('input', renderBlogList);
+
+    document.getElementById('download-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-dfilter]');
+      if (!btn) return;
+      activeDownloadFilter = btn.dataset.dfilter;
+      document.querySelectorAll('.df-btn').forEach(b => {
+        b.className = b.dataset.dfilter === activeDownloadFilter
+          ? 'df-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white'
+          : 'df-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700';
+      });
+      renderDownloads();
+    });
+
+    // 委托点击：打开文章 / 预览文件 / 下载文件
+    document.body.addEventListener('click', e => {
+      const openPostBtn = e.target.closest('[data-open-post]');
+      if (openPostBtn) {
+        const rawPost = allPosts.find(p => p.id === openPostBtn.dataset.openPost);
+        if (!rawPost) return;
+        const post = getPostViewItem(rawPost);
+        currentReadingPost = post;
+        document.getElementById('pm-meta').textContent = `${post.category} · ${post.date}`;
+        document.getElementById('pm-title').textContent = post.title;
+        document.getElementById('pm-body').innerHTML = simpleMarkdownToHtml(post.content);
+        document.getElementById('post-modal').classList.remove('hidden');
+        return;
+      }
+
+      const prevBtn = e.target.closest('[data-preview-file]');
+      if (prevBtn) {
+        const f = DOWNLOAD_FILES.find(x => x.id === prevBtn.dataset.previewFile);
+        if (!f) return;
+        currentPreviewFile = f;
+        document.getElementById('fm-title').textContent = f.name;
+        document.getElementById('fm-desc').textContent = `${tUI().dlCatMap[f.category] || f.category} · ${f.size} · ${getFileDesc(f)}`;
+        document.getElementById('fm-code').textContent = f.content;
+        document.getElementById('file-modal').classList.remove('hidden');
+        return;
+      }
+
+      const dlBtn = e.target.closest('[data-download-file]');
+      if (dlBtn) {
+        const f = DOWNLOAD_FILES.find(x => x.id === dlBtn.dataset.downloadFile);
+        if (f) downloadTextFile(f.name, f.content, f.mime);
+      }
+    });
+
+    // 弹窗控制
+    const closePostModal = () => document.getElementById('post-modal').classList.add('hidden');
+    document.getElementById('pm-close').addEventListener('click', closePostModal);
+    document.getElementById('pm-close-2').addEventListener('click', closePostModal);
+    document.getElementById('pm-export-md').addEventListener('click', () => {
+      if (!currentReadingPost) return;
+      const p = currentReadingPost;
+      const md = `---\nlayout: post\ntitle: "${p.title}"\ndate: ${p.date} 20:00:00 +0800\ncategories: ${p.category}\n---\n\n${p.content}\n`;
+      downloadTextFile(`${p.date}-${p.id}.md`, md, 'text/markdown;charset=utf-8');
+    });
+
+    document.getElementById('fm-close').addEventListener('click', () => document.getElementById('file-modal').classList.add('hidden'));
+    document.getElementById('fm-download').addEventListener('click', () => {
+      if (currentPreviewFile) downloadTextFile(currentPreviewFile.name, currentPreviewFile.content, currentPreviewFile.mime);
+    });
+
+    // 写新文章弹窗
+    const cm = document.getElementById('composer-modal');
+    document.getElementById('btn-new-post').addEventListener('click', () => {
+      document.getElementById('cm-date').value = new Date().toISOString().slice(0, 10);
+      cm.classList.remove('hidden');
+    });
+    document.getElementById('cm-close').addEventListener('click', () => cm.classList.add('hidden'));
+
+    function createPostFromComposer(andDownload) {
+      const title = document.getElementById('cm-title').value.trim();
+      const category = document.getElementById('cm-cat').value;
+      const date = document.getElementById('cm-date').value || '2026-12-27';
+      const content = document.getElementById('cm-content').value.trim();
+      if (!title || !content) { showToast('请填写标题和正文'); return; }
+
+      const newPost = {
+        id: 'custom-' + Date.now(),
+        title, category, date,
+        summary: content.replace(/[#*`>\n]/g, ' ').trim().slice(0, 65) + '...',
+        content
+      };
+      customPosts.unshift(newPost);
+      allPosts = [...customPosts, ...DEFAULT_POSTS];
+      try { localStorage.setItem(POSTS_KEY, JSON.stringify(customPosts)); } catch (e) {}
+      renderHome();
+      renderBlogCategories();
+      renderBlogList();
+      cm.classList.add('hidden');
+      document.getElementById('cm-title').value = '';
+      document.getElementById('cm-content').value = '';
+      showToast('已添加到博客列表');
+
+      if (andDownload) {
+        const md = `---\nlayout: post\ntitle: "${title}"\ndate: ${date} 20:00:00 +0800\ncategories: ${category}\n---\n\n${content}\n`;
+        downloadTextFile(`${date}-new-post.md`, md, 'text/markdown;charset=utf-8');
+      }
+    }
+    document.getElementById('cm-save').addEventListener('click', () => createPostFromComposer(false));
+    document.getElementById('cm-export').addEventListener('click', () => createPostFromComposer(true));
+
+
+    // ================== 内置小游戏：星轨打砖块 ==================
+    (() => {
+      const canvas = document.getElementById('mini-game-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const BEST_KEY = 'cen1344_breakout_best_v1';
+
+      let gBest = 0;
+      try { gBest = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
+      let gScore = 0, gLives = 3, gLevel = 1, gRunning = false, gPaused = false, gMuted = false;
+      let gRaf = null, audioCtx = null;
+
+      const paddle = { w: 96, h: 12, x: (W - 96) / 2, y: H - 28 };
+      const ball = { x: W / 2, y: H - 46, r: 7, vx: 4.2, vy: -4.2 };
+      let bricks = [];
+      const keysG = {};
+
+      function beep(freq = 520, dur = 0.06) {
+        if (gMuted) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function buildBricks() {
+        bricks = [];
+        const rows = Math.min(6, 3 + gLevel), cols = 8;
+        const pad = 8, offTop = 44, offLeft = 28;
+        const bw = (W - offLeft * 2 - pad * (cols - 1)) / cols, bh = 20;
+        const colors = ['#38bdf8', '#6366f1', '#a855f7', '#ec4899', '#f59e0b', '#10b981'];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            bricks.push({
+              x: offLeft + c * (bw + pad),
+              y: offTop + r * (bh + pad),
+              w: bw, h: bh, alive: true, color: colors[r % colors.length]
+            });
+          }
+        }
+      }
+
+      function updateGameUI() {
+        document.getElementById('g-score').textContent = gScore;
+        document.getElementById('g-best').textContent = gBest;
+        document.getElementById('g-lives').textContent = gLives > 0 ? '❤️'.repeat(gLives) : '0';
+      }
+
+      function resetBall() {
+        ball.x = paddle.x + paddle.w / 2;
+        ball.y = paddle.y - ball.r - 4;
+        const sp = 4.2 + (gLevel - 1) * 0.45;
+        ball.vx = (Math.random() > 0.5 ? 1 : -1) * sp;
+        ball.vy = -sp;
+      }
+
+      function startMiniGame() {
+        if (gRaf) cancelAnimationFrame(gRaf);
+        gScore = 0; gLives = 3; gLevel = 1; gRunning = true; gPaused = false;
+        paddle.x = (W - paddle.w) / 2;
+        buildBricks(); resetBall(); updateGameUI();
+        document.getElementById('g-pause').textContent = '暂停';
+        loop();
+      }
+
+      function draw(overlayText = '') {
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(0, 0, W, H);
+        // 砖块
+        bricks.forEach(b => {
+          if (!b.alive) return;
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 5) : ctx.rect(b.x, b.y, b.w, b.h);
+          ctx.fill();
+        });
+        // 挡板
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 6) : ctx.rect(paddle.x, paddle.y, paddle.w, paddle.h);
+        ctx.fill();
+        // 球
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (overlayText) {
+          ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 26px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(overlayText, W / 2, H / 2 - 6);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '14px sans-serif';
+          ctx.fillText('点击「开始 / 重开」继续游玩', W / 2, H / 2 + 24);
+        }
+      }
+
+      function loop() {
+        if (!gRunning) return;
+        if (!gPaused) {
+          if (keysG['arrowleft'] || keysG['a']) paddle.x -= 7;
+          if (keysG['arrowright'] || keysG['d']) paddle.x += 7;
+          paddle.x = Math.max(0, Math.min(W - paddle.w, paddle.x));
+
+          ball.x += ball.vx;
+          ball.y += ball.vy;
+          if (ball.x - ball.r < 0 || ball.x + ball.r > W) { ball.vx *= -1; beep(380); }
+          if (ball.y - ball.r < 0) { ball.vy *= -1; beep(420); }
+
+          if (ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h &&
+              ball.x >= paddle.x && ball.x <= paddle.x + paddle.w && ball.vy > 0) {
+            const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+            const speed = Math.hypot(ball.vx, ball.vy);
+            ball.vx = hit * speed * 0.85;
+            ball.vy = -Math.sqrt(Math.max(9, speed * speed - ball.vx * ball.vx));
+            beep(560);
+          }
+
+          let aliveCount = 0;
+          for (const b of bricks) {
+            if (!b.alive) continue;
+            aliveCount++;
+            if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w &&
+                ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+              b.alive = false;
+              aliveCount--;
+              ball.vy *= -1;
+              gScore += 100;
+              if (gScore > gBest) {
+                gBest = gScore;
+                try { localStorage.setItem(BEST_KEY, String(gBest)); } catch (e) {}
+              }
+              updateGameUI();
+              beep(720 + Math.random() * 180);
+              break;
+            }
+          }
+
+          if (aliveCount === 0) {
+            gLevel++;
+            buildBricks();
+            resetBall();
+            beep(960, 0.14);
+          }
+
+          if (ball.y - ball.r > H) {
+            gLives--;
+            updateGameUI();
+            beep(180, 0.18);
+            if (gLives <= 0) {
+              gRunning = false;
+              draw(`游戏结束 · 得分 ${gScore}`);
+              return;
+            }
+            resetBall();
+          }
+          draw();
+        }
+        gRaf = requestAnimationFrame(loop);
+      }
+
+      const movePaddle = clientX => {
+        const rect = canvas.getBoundingClientRect();
+        const x = (clientX - rect.left) * (W / rect.width);
+        paddle.x = Math.max(0, Math.min(W - paddle.w, x - paddle.w / 2));
+      };
+      canvas.addEventListener('pointermove', e => { if (gRunning && !gPaused) movePaddle(e.clientX); });
+      canvas.addEventListener('pointerdown', e => { if (gRunning && !gPaused) movePaddle(e.clientX); });
+      window.addEventListener('keydown', e => { keysG[e.key.toLowerCase()] = true; });
+      window.addEventListener('keyup', e => { keysG[e.key.toLowerCase()] = false; });
+
+      document.getElementById('g-start').addEventListener('click', startMiniGame);
+      document.getElementById('g-pause').addEventListener('click', e => {
+        if (!gRunning) return;
+        gPaused = !gPaused;
+        e.currentTarget.textContent = gPaused ? '继续' : '暂停';
+        if (gPaused) draw('已暂停');
+      });
+      document.getElementById('g-mute').addEventListener('click', e => {
+        gMuted = !gMuted;
+        e.currentTarget.textContent = gMuted ? '🔇 静音' : '🔊 音效开';
+      });
+
+      const open3dBtn = document.getElementById('btn-open-3d-info');
+      if (open3dBtn) {
+        open3dBtn.addEventListener('click', () => {
+          showToast('打包版上传到 GitHub Pages 后即可打开 games/skybreaker-3d.html');
+        });
+      }
+      buildBricks();
+      updateGameUI();
+      draw('星轨打砖块');
+    })();
+
+    // 初始化
+    renderHome();
+    renderResearch();
+    renderBlogCategories();
+    renderBlogList();
+    applyLanguageUI();
+    switchView('home');
+  </script>
+</body>
+</html>

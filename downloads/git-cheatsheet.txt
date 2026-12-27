@@ -1,0 +1,18 @@
+Git 常用命令速查 (GitHub Pages 维护)
+====================================
+
+# 克隆仓库
+git clone https://github.com/cen1344/cen1344.github.io.git
+
+# 查看改动状态
+git status
+
+# 添加全部修改并提交
+git add .
+git commit -m "update: 新增博客文章与资源"
+
+# 推送到 GitHub 上线
+git push origin main
+
+# 拉取云端最新改动
+git pull origin main
